@@ -1,0 +1,45 @@
+@'
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Express + Multer ফাইল আপলোড</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+    label { display: block; margin: 0.5rem 0 0.25rem; font-weight: 600; }
+    button { margin-top: 0.75rem; padding: 0.5rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Multer ফাইল আপলোড ডেমো</h1>
+
+  <section>
+    <h2>একক ফাইল আপলোড</h2>
+    <form action="/upload/single" method="POST" enctype="multipart/form-data">
+      <label for="single-title">বিবরণ (ঐচ্ছিক)</label>
+      <input id="single-title" type="text" name="description" placeholder="প্রোফাইল ছবি বা রিপোর্ট" />
+
+      <label for="single-file">একটি ফাইল নির্বাচন করুন</label>
+      <input id="single-file" type="file" name="singleFile" required />
+
+      <button type="submit">সিঙ্গেল ফাইল আপলোড করুন</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>একাধিক ফাইল আপলোড (সর্বোচ্চ ৫টি)</h2>
+    <form action="/upload/multiple" method="POST" enctype="multipart/form-data">
+      <label for="multi-title">ব্যাচ নোট (ঐচ্ছিক)</label>
+      <input id="multi-title" type="text" name="batchNote" placeholder="অ্যাসাইনমেন্ট সংযুক্তি" />
+
+      <label for="multi-files">একাধিক ফাইল নির্বাচন করুন</label>
+      <input id="multi-files" type="file" name="multipleFiles" multiple required />
+
+      <button type="submit">মাল্টিপল ফাইল আপলোড করুন</button>
+    </form>
+  </section>
+</body>
+</html>
+'@ | Set-Content -Path public/index.html -Encoding UTF8
